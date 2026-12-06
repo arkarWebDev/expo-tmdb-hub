@@ -8,13 +8,13 @@ interface Props {
 
 const MoviePoster = ({ id, poster, smallSize = false }: Props) => {
   return (
-    <Pressable className="flex-1 items-center justify-center px-1 active:opacity-95">
+    <Pressable className="flex-1 items-center justify-center px-1.5 active:opacity-90">
       <Image
         source={{ uri: poster }}
-        className="shadow rounded-2xl w-full h-full"
+        className="shadow rounded-2xl"
         style={{
-          width: smallSize ? 85 : 150,
-          height: smallSize ? 130 : 250,
+          width: smallSize ? 100 : 160,
+          height: smallSize ? 150 : 240,
         }}
         resizeMode="cover"
       />

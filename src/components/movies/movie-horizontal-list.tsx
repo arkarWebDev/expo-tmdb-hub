@@ -5,16 +5,21 @@ import MoviePoster from "./movie-poster";
 interface Props {
   title?: string;
   movies: Movie[];
+  className?: string;
 }
 
-const MovieHorizontalList = ({ title, movies }: Props) => {
+const MovieHorizontalList = ({ title, movies, className }: Props) => {
   return (
-    <View>
-      {title && <Text className="text-3xl font-bold px-4 mb-2">{title}</Text>}
+    <View className={className}>
+      {title && (
+        <Text className="text-2xl font-bold text-neutral-900 px-4 mb-3">
+          {title}
+        </Text>
+      )}
       <FlatList
-        className="px-3"
         horizontal
         data={movies}
+        contentContainerStyle={{ paddingHorizontal: 10 }}
         renderItem={({ item }) => (
           <MoviePoster id={item.id} poster={item.poster} smallSize />
         )}

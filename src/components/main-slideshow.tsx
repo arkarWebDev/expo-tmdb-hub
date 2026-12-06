@@ -14,13 +14,18 @@ const MainSlideshow = ({ movies }: Props) => {
   const ref = useRef<CarouselRef>(null);
 
   return (
-    <View>
+    <View className="h-[250px] w-full mb-5">
       <Carousel
         ref={ref}
-        itemSize={170}
+        loop
+        itemSize={180}
         style={{
           width,
           height: 250,
+        }}
+        contentContainerStyle={{
+          justifyContent: "center",
+          alignItems: "center",
         }}
         data={movies}
         renderItem={({ item }) => (
@@ -28,8 +33,9 @@ const MainSlideshow = ({ movies }: Props) => {
         )}
         layout={{
           type: "parallax",
-          scale: 0.9,
-          offset: 30,
+          scale: 1,
+          adjacentScale: 0.88,
+          offset: 12,
         }}
       />
     </View>
