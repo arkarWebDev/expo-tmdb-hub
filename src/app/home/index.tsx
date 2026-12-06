@@ -1,3 +1,4 @@
+import MainSlideshow from "@/components/main-slideshow";
 import { useMovies } from "@/hooks/useMovies";
 import { ActivityIndicator, Text, View } from "react-native";
 
@@ -17,7 +18,8 @@ const HomeScreen = () => {
 
   return (
     <View style={{ paddingTop: safeArea.top }}>
-      <Text className="text-3xl font-bold px-4 mb-2">Hi</Text>
+      <Text className="text-3xl font-bold px-4 mb-2">TMDB HUB</Text>
+      <MainSlideshow movies={nowPlayingQuery.data ?? []} />
     </View>
   );
 };
