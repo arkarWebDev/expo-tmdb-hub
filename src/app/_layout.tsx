@@ -1,18 +1,21 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as SplashScreen from "expo-splash-screen";
-import { Text, useColorScheme } from "react-native";
 
-import { nowPlayingAction } from "@/core/actions/movies/now-playing.action";
+import { Stack } from "expo-router";
 import "../global.css";
 
 SplashScreen.preventAutoHideAsync();
 
+const queryClient = new QueryClient();
+
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-  nowPlayingAction();
   return (
-    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <Text className="text-2xl text-red-600">Hello World</Text>
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+      />
+    </QueryClientProvider>
   );
 }
